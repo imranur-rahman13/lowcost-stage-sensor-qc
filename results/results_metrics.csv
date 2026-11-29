@@ -1,0 +1,4 @@
+,readings_compared,bias_cm,rmse_cm,max_abs_error_cm
+Raw sensor,34255.0,-5.34,28.233,599.859
+QC without temperature correction,34074.0,-6.703,9.423,25.166
+Full QC (with temperature correction),34290.0,-0.009,0.987,4.295
