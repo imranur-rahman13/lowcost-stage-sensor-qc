@@ -44,8 +44,8 @@ Raw errors follow the speed-of-sound theory line; after correction they sit arou
 | Full QC | -0.01 | 0.99 | 4.30 |
 
 - **Spikes:** all 181 were detected (91 by the range check, 90 by the spike check), with 0 false alarms.
-- **Gaps:** 216 readings in short gaps were filled; 644 in long gaps were left empty. Data coverage went from 98.06% (raw) to 98.16% (after QC).
-- **Temperature is the largest error source at this site.** With spikes removed but no temperature correction, the sensor reads 6.7 cm low on average: about 12 cm low in January (3 °C mean) and close to zero in July (20 °C). The error grows with distance, and the median distance here is 5.45 m.
+- **Gaps:** 216 readings were filled by interpolation: the 181 removed spikes and 35 readings from short dropouts. 644 readings in long gaps were left empty. Data coverage went from 98.06% (raw) to 98.16% (after QC).
+- **Temperature is the largest error source at this site.** With spikes removed but no temperature correction, the sensor reads 6.7 cm low on average: about 12 cm low in January (3.5 °C mean) and close to zero in July (20 °C). The error grows with distance, and the median distance here is 5.45 m.
 - **The 1 cm full-QC result is a best case.** It uses the same temperature that created the error. When the correction uses a temperature that is too warm (for example, a sun-heated housing):
 
   | Temperature error | Bias (cm) | RMSE (cm) |
@@ -63,7 +63,8 @@ Raw errors follow the speed-of-sound theory line; after correction they sit arou
 - **The sensor is simulated.** The error types and sizes (noise, spike rate, gap pattern) are my assumptions, not measured from a real device. Real sensors also drift, see beam-spread echoes from banks and bridges, and suffer from condensation and spider webs.
 - **Temperature correction is idealised.** The same temperature series creates and corrects the error. Open-Meteo values are a modelled grid value for Corvallis, not a thermometer in the sound path.
 - **One site and one year.** Spike-check settings that gave no false alarms here could flag real, very fast rises on a flashier stream.
-- **USGS stage is treated as perfect truth,** although it has its own uncertainty and its own gaps.
+- **USGS stage is treated as perfect truth,** although it has its own uncertainty and its own gaps. A few filled readings sit next to the USGS record's own 12 to 15 hour gaps, where the interpolation could span that gap.
+- **The mount height was chosen with hindsight.** Placing the sensor 0.5 m above the year's highest stage uses knowledge a real installer would not have before the year began.
 
 ## Next steps
 
